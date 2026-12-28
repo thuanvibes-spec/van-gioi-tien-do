@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151c">
+<title>Thiên Đạo Vạn Giới</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10151c;color:#e9dfc5;
+ font-family:Georgia,serif;
+}
+header{
+ text-align:center;padding:24px 12px;
+ background:linear-gradient(140deg,#172b34,#10151c 65%,#503b20);
+ border-bottom:1px solid #a68b50;
+}
+h1{color:#e9c875;margin:5px;font-size:27px}
+header p{color:#b6a887;font-size:13px}
+main{max-width:650px;margin:auto;padding:14px}
+.panel{
+ background:#1b242b;border:1px solid #796641;
+ border-radius:12px;padding:16px;margin-bottom:13px;
+ box-shadow:0 4px 15px #0005;
+}
+h2{font-size:18px;color:#e9c875;margin:0 0 12px}
+input,select{
+ width:100%;padding:12px;margin:7px 0;
+ background:#111820;color:white;border:1px solid #776744;
+ border-radius:7px;font-size:15px;
+}
+button{
+ background:linear-gradient(120deg,#94703a,#d0ad60);
+ color:#1b1710;border:0;border-radius:8px;
+ padding:11px 14px;font-weight:bold;margin:4px 2px;
+ cursor:pointer;font-size:14px;
+}
+button:disabled{opacity:.4}
+.secondary{background:#36434a;color:#eee}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:#111a21;padding:10px;border-radius:7px}
+.stat small{color:#a9a18e}
+.stat strong{display:block;margin-top:5px;color:#e8ca7b}
+.bar{height:12px;background:#080d12;border-radius:10px;overflow:hidden;margin:9px 0}
+.fill{height:100%;width:0%;background:linear-gradient(90deg,#8d682e,#f2d17a)}
+#message{color:#c8b987;line-height:1.6;min-height:25px}
+.nav{display:flex;flex-wrap:wrap;gap:5px}
+.nav button{flex:1;min-width:75px}
+.hidden{display:none}
+.item{padding:9px 0;border-bottom:1px solid #41413a}
+footer{text-align:center;color:#888;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+ <div>☯ THẾ GIỚI TU TIÊN ☯</div>
+ <h1>THIÊN ĐẠO VẠN GIỚI</h1>
+ <p>Một bước tu tiên – Vạn kiếp luân hồi</p>
+</header>
+<main>
+<section id="create" class="panel">
+ <h2>✦ Khai mở tiên duyên</h2>
+ <p>Hãy tạo nhân vật đầu tiên của bạn.</p>
+ <input id="name" maxlength="18" placeholder="Tên nhân vật">
+ <select id="root">
+  <option value="Kim">Kim linh căn</option>
+  <option value="Mộc">Mộc linh căn</option>
+  <option value="Thủy">Thủy linh căn</option>
+  <option value="Hỏa">Hỏa linh căn</option>
+  <option value="Thổ">Thổ linh căn</option>
+  <option value="Hỗn Độn">Hỗn Độn linh căn</option>
+ </select>
+ <button onclick="createPlayer()">Bắt đầu tu tiên</button>
+</section>
+
+<section id="game" class="hidden">
+ <div class="panel">
+  <h2>☯ Thông tin nhân vật</h2>
+  <div class="stats">
+   <div class="stat"><small>Đạo hiệu</small><strong id="pname"></strong></div>
+   <div class="stat"><small>Linh căn</small><strong id="proot"></strong></div>
+   <div class="stat"><small>Cảnh giới</small><strong id="realm"></strong></div>
+   <div class="stat"><small>Thọ nguyên</small><strong id="age"></strong></div>
+   <div class="stat"><small>Linh thạch</small><strong id="stone"></strong></div>
+   <div class="stat"><small>Sức chiến đấu</small><strong id="power"></strong></div>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>✦ Con đường tu luyện</h2>
+  <div>Kinh nghiệm: <span id="xp"></span></div>
+  <div class="bar"><div id="xpbar" class="fill"></div></div>
+  <div id="message">Thiên địa linh khí đang chờ ngươi hấp thu.</div>
+  <button onclick="cultivate()">☯ Tu luyện</button>
+  <button onclick="breakthrough()">⚡ Đột phá</button>
+  <button class="secondary" onclick="pill()">Dùng Tụ Khí Đan</button>
+ </div>
+
+ <div class="panel">
+  <h2>✦ Tiên gia hành trình</h2>
+  <div class="nav">
+   <button onclick="showTab('inventory')">Túi đồ</button>
+   <button onclick="showTab('mission')">Nhiệm vụ</button>
+   <button onclick="showTab('guide')">Đạo thư</button>
+  </div>
+  <div id="inventory" class="tab">
+   <div class="item">Tụ Khí Đan: <b id="pills">0</b></div>
+   <div class="item">Linh thạch: <b id="stones2">0</b></div>
+   <button onclick="buyPill()">Mua Tụ Khí Đan (20 linh thạch)</button>
+  </div>
+  <div id="mission" class="tab hidden">
+   <p>Nhiệm vụ: Tu luyện 10 lần.</p>
+   <p>Tiến độ: <b id="missions">0/10</b></p>
+   <button onclick="claim()">Nhận thưởng nhiệm vụ</button>
+  </div>
+  <div id="guide" class="tab hidden">
+   <p>Luyện Khí → Trúc Cơ → Kim Đan → Nguyên Anh → Hóa Thần → Luyện Hư → Hợp Thể → Đại Thừa → Độ Kiếp.</p>
+   <p>Tu luyện để tích lũy kinh nghiệm. Khi đủ kinh nghiệm, hãy thử đột phá.</p>
+  </div>
+ </div>
+ <button class="secondary" onclick="save()">Lưu tiến độ</button>
+ <button class="secondary" onclick="resetGame()">Xóa nhân vật và chơi lại</button>
+</section>
+<footer>THIÊN ĐẠO VẠN GIỚI · Phiên bản thử nghiệm 1.0</footer>
+</main>
+<script>
+const realms=[
+ "Luyện Khí","Trúc Cơ","Kim Đan","Nguyên Anh",
+ "Hóa Thần","Luyện Hư","Hợp Thể","Đại Thừa","Độ Kiếp"
+];
+let p=null;
+function fresh(){
+ return {name:"",root:"",level:0,xp:0,stone:100,
+ pills:2,age:100,power:10,count:0,claimed:false};
+}
+function save(){
+ if(p) localStorage.setItem("thienDaoSave",JSON.stringify(p));
+}
+function load(){
+ try{
+  const data=JSON.parse(localStorage.getItem("thienDaoSave"));
+  if(data && typeof data.name==="string" &&
+   Number.isInteger(data.level) && data.level>=0 &&
+   data.level<realms.length) p={...fresh(),...data};
+ }catch(e){p=null;}
+ if(p){document.getElementById("create").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");render();}
+}
+function createPlayer(){
+ let n=document.getElementById("name").value.trim();
+ if(!n){alert("Hãy nhập tên nhân vật!");return;}
+ p=fresh();p.name=n;
+ p.root=document.getElementById("root").value;
+ if(p.root==="Hỗn Độn")p.power=20;
+ save();render();
+ document.getElementById("create").classList.add("hidden");
+ document.getElementById("game").classList.remove("hidden");
+}
+function need(){return 100*(p.level+1);}
+function msg(t){document.getElementById("message").textContent=t;}
+function cultivate(){
+ if(!p)return;
+ let gain=10+(p.root==="Hỗn Độn"?5:0);
+ p.xp+=gain;p.count++;
+ p.stone+=2;p.power+=1;
+ msg("Ngươi vận chuyển công pháp, hấp thu linh khí. Kinh nghiệm +"+gain+".");
+ if(p.count>=10)p.claimed=false;
+ save();render();
+}
+function breakthrough(){
+ if(!p)return;
+ if(p.level===realms.length-1){
+  msg("Ngươi đã đạt cảnh giới cao nhất của bản thử nghiệm!");return;
+ }
+ if(p.xp<need()){
+  msg("Tu vi chưa đủ. Cần "+need()+" kinh nghiệm.");return;
+ }
+ let chance=Math.min(85,65+p.level*2);
+ if(Math.random()*100<chance){
+  p.xp-=need();p.level++;p.power+=50;
+  p.age+=100;
+  msg("Thiên kiếp đã qua! Chúc mừng ngươi đột phá "+realms[p.level]+"!");
+ }else{
+  p.xp=Math.floor(p.xp*.7);
+  msg("Đột phá thất bại! Tu vi bị tổn hao, hãy tiếp tục tu luyện.");
+ }
+ save();render();
+}
+function buyPill(){
+ if(p.stone<20){msg("Không đủ linh thạch!");return;}
+ p.stone-=20;p.pills++;save();render();
+ msg("Đã mua một viên Tụ Khí Đan.");
+}
+function pill(){
+ if(p.pills<=0){msg("Túi đồ không có Tụ Khí Đan.");return;}
+ p.pills--;p.xp+=50;
+ msg("Dược lực lan tỏa! Nhận 50 kinh nghiệm.");
+ save();render();
+}
+function claim(){
+ if(p.count<10){msg("Hãy tu luyện đủ 10 lần.");return;}
+ if(p.claimed){msg("Ngươi đã nhận thưởng nhiệm vụ này.");return;}
+ p.stone+=50;p.claimed=true;save();render();
+ msg("Hoàn thành nhiệm vụ! Nhận 50 linh thạch.");
+}
+function render(){
+ if(!p)return;
+ document.getElementById("pname").textContent=p.name;
+ document.getElementById("proot").textContent=p.root;
+ document.getElementById("realm").textContent=realms[p.level];
+ document.getElementById("age").textContent=p.age+" năm";
+ document.getElementById("stone").textContent=p.stone;
+ document.getElementById("power").textContent=p.power;
+ document.getElementById("xp").textContent=p.xp+" / "+need();
+ document.getElementById("xpbar").style.width=
+ Math.min(100,p.xp/need()*100)+"%";
+ document.getElementById("pills").textContent=p.pills;
+ document.getElementById("stones2").textContent=p.stone;
+ document.getElementById("missions").textContent=
+ Math.min(10,p.count)+"/10";
+}
+function showTab(id){
+ document.querySelectorAll(".tab").forEach(x=>x.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+function resetGame(){
+ if(confirm("Bạn chắc chắn muốn xóa nhân vật và toàn bộ tiến độ?")){
+ localStorage.removeItem("thienDaoSave");location.reload();
+ }
+}
+load();
+</script>
+</body>
+</html>
